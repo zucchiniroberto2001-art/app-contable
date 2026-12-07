@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi Finanzas (Beta)</title>
+  <link rel="stylesheet" href="beta.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="logo">MI<span>FINANZAS</span> <small style="font-size:11px;color:#eab308">(BETA)</small></div>
+      <nav class="nav">
+        <button data-p="inicio" class="active">Resumen</button>
+        <button data-p="movimientos">Movimientos</button>
+        <button data-p="cuentas">Cuentas</button>
+        <button data-p="presupuestos">Presupuestos</button>
+        <button data-p="ahorros">Ahorros</button>
+        <button data-p="deudas">Deudas</button>
+        <button data-p="informes">Informes</button>
+        <button onclick="window.location.href='../'" style="margin-top:10px;border:1px solid #334155;color:#93c5fd">← Volver a App Principal</button>
+      </nav>
+      <p class="foot">Datos guardados en este navegador.</p>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <div>
+          <small>CONTROL DE DINERO PERSONAL</small>
+          <h1 id="title">Resumen general</h1>
+        </div>
+        <div class="bar">
+          <select id="month" class="period"></select>
+          <button class="primary" id="new">+ Movimiento</button>
+        </div>
+      </div>
+
+      <section id="inicio" class="section">
+        <div class="cards">
+          <div class="card"><small>Saldo total</small><div id="balance" class="value">$0</div><small>Todas las cuentas</small></div>
+          <div class="card"><small>Ingresos del mes</small><div class="value green" id="income">$0</div><small>Movimientos positivos</small></div>
+          <div class="card"><small>Gastos del mes</small><div class="value red" id="expense">$0</div><small>Consumos registrados</small></div>
+          <div class="card"><small>Balance del mes</small><div class="value" id="net">$0</div><small>Ingresos menos gastos</small></div>
+        </div>
+        <div class="layout">
+          <div class="panel"><h2>Gastos por categoría</h2><div id="bars"></div></div>
+          <div class="panel"><h2>Últimos movimientos</h2><div id="recent"></div></div>
+        </div>
+        <div class="panel" style="margin-top:15px"><h2>Presupuestos del mes</h2><div id="homeBudgets"></div></div>
+      </section>
+
+      <section id="movimientos" class="section">
+        <div class="toolbar">
+          <input id="search" class="field" placeholder="Buscar...">
+          <select id="typeFilter" class="field">
+            <option value="">Todos</option>
+            <option value="ingreso">Ingresos</option>
+            <option value="gasto">Gastos</option>
+          </select>
+          <button class="secondary" id="csv">Exportar CSV</button>
+        </div>
+        <div class="panel tablewrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Cuenta</th><th>Tipo</th><th>Importe</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cuentas" class="section">
+        <div class="toolbar"><button class="primary" id="addAccount">+ Cuenta</button></div>
+        <div class="cards" id="accounts"></div>
+      </section>
+
+      <section id="presupuestos" class="section">
+        <div class="toolbar"><button class="primary" id="addBudget">+ Presupuesto</button></div>
+        <div class="panel" id="budgets"></div>
+      </section>
+
+      <section id="ahorros" class="section">
+        <div class="toolbar"><button class="primary" id="addGoal">+ Objetivo</button></div>
+        <div class="cards" id="goals"></div>
+      </section>
+
+      <section id="deudas" class="section">
+        <div class="toolbar"><button class="primary" id="addDebt">+ Deuda</button></div>
+        <div class="panel tablewrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>Total</th><th>Pagado</th><th>Pendiente</th><th>Vence</th><th></th></tr></thead>
+            <tbody id="debts"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="informes" class="section">
+        <div class="cards">
+          <div class="card"><small>Ingresos históricos</small><div class="value green" id="allIn">$0</div></div>
+          <div class="card"><small>Gastos históricos</small><div class="value red" id="allOut">$0</div></div>
+          <div class="card"><small>Balance acumulado</small><div class="value" id="allNet">$0</div></div>
+          <div class="card"><small>Movimientos</small><div class="value" id="count">0</div></div>
+        </div>
+        <div class="panel"><h2>Resumen por mes</h2><div id="report"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="dialog">
+      <h2 id="modalTitle"></h2>
+      <form id="form">
+        <div class="fields" id="fields"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+          <button type="button" class="secondary" id="close">Cancelar</button>
+          <button type="submit" class="primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="beta.js"></script>
+</body>
+</html>

@@ -3,56 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control Contable</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+  <title>WARZONE FINANCE // HUD TÁCTICO</title>
+  <link rel="stylesheet" href="theme-warzone.css" id="themeStylesheet">
 </head>
-<body>
-  <header>
-    <h1>Control Contable</h1>
-    <div id="resumen-saldo">Saldo: $0</div>
-  </header>
+<body data-theme="warzone">
 
-  <nav class="tabs">
-    <button class="tab-btn activo" onclick="mostrarVista('vista-registro', this)">Registro</button>
-    <button class="tab-btn" onclick="mostrarVista('vista-calendario', this)">Calendario</button>
-    <button class="tab-btn" onclick="mostrarVista('vista-graficas', this)">Gráficas</button>
-  </nav>
+  <div class="hud-container">
+    <header>
+      <h1>Warzone Finance // HUD</h1>
+      <div class="header-actions">
+        <span class="status-badge">EN LÍNEA</span>
+        <button type="button" class="btn-purge" onclick="clearMediaStorage()">
+          Purgar Imágenes
+        </button>
+      </div>
+    </header>
 
-  <main>
-    <section id="vista-registro" class="vista">
-      <h2>Nuevo Movimiento</h2>
-      <form id="form-movimiento">
-        <select id="tipo">
-          <option value="ingreso">Ingreso (+)</option>
-          <option value="gasto">Gasto (-)</option>
+    <section class="operator-grid">
+      <div class="operator-avatar" id="avatarBox">
+        <span>SIN IMAGEN<br>DE OPERADOR</span>
+      </div>
+      <div class="cash-display">
+        <span class="cash-label">Operador Activo: <strong id="activeOpName">GHOST</strong></span>
+        <div class="cash-amount" id="totalBalance">$0.00</div>
+        <div class="stats-row">
+          <span class="stat-in">▲ Contratos: <strong id="totalIncome">$0.00</strong></span>
+          <span class="stat-out">▼ Suministros: <strong id="totalExpense">$0.00</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="customizer-bar">
+      <div>
+        <label class="muted-label">OPERADOR:</label>
+        <select class="operator-select" id="operatorSelect" onchange="changeOperator()">
+          <option value="GHOST">Simon "Ghost" Riley</option>
+          <option value="PRICE">Capitán John Price</option>
+          <option value="SOAP">John "Soap" MacTavish</option>
+          <option value="KONIG">König</option>
+          <option value="GAZ">Kyle "Gaz" Garrick</option>
         </select>
-        <input type="number" id="monto" placeholder="Monto ($)" step="0.01" required>
-        <input type="text" id="categoria" placeholder="Categoría (ej: Ventas, Comida, Servicios)" required>
-        <input type="date" id="fecha" required>
-        <button type="submit" class="btn-guardar">Guardar</button>
+      </div>
+
+      <div class="btn-group">
+        <label class="file-btn">
+          + Foto Operador
+          <input type="file" accept="image/*" hidden onchange="uploadOperatorImg(event)">
+        </label>
+        <label class="file-btn">
+          + Fondo HUD
+          <input type="file" accept="image/*" hidden onchange="uploadBgImg(event)">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">Registrar Movimiento Táctico</div>
+      <form class="tx-form" onsubmit="addTransaction(event)">
+        <input type="text" id="txDesc" placeholder="Ej. Contrato completado / Armamento" required>
+        <input type="number" id="txAmount" placeholder="Monto ($)" step="0.01" min="0.01" required>
+        <select id="txType">
+          <option value="income">+ Ingreso (Contrato)</option>
+          <option value="expense">- Gasto (Suministros)</option>
+        </select>
+        <button type="submit" class="btn-deploy">Confirmar</button>
       </form>
-
-      <h2>Movimientos</h2>
-      <ul id="lista-movimientos"></ul>
     </section>
 
-    <section id="vista-calendario" class="vista oculto">
-      <h2>Calendario</h2>
-      <div id="calendario-contenedor"></div>
+    <section class="panel">
+      <div class="panel-title" style="display:flex; justify-content:space-between;">
+        <span>Registro de Actividad</span>
+        <button type="button" class="btn-reset-all" onclick="fullReset()">Borrar Todo</button>
+      </div>
+      <ul class="tx-list" id="txList"></ul>
     </section>
+  </div>
 
-    <section id="vista-graficas" class="vista oculto">
-      <h2>Ingresos vs. Gastos (Barras)</h2>
-      <canvas id="grafica-barras"></canvas>
-      <h2>Distribución por Categoría (Torta)</h2>
-      <canvas id="grafica-torta"></canvas>
-    </section>
-  </main>
-
-  <script src="app.js"></script>
-  <script src="calendario.js"></script>
-  <script src="graficas.js"></script>
+  <script src="app-warzone.js"></script>
 </body>
 </html>
