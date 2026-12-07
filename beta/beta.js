@@ -50,7 +50,7 @@ function spent(c) {
 function budgethtml(b) {
   let v = spent(b.category), p = Math.min(100, v / Math.max(b.limit, 1) * 100);
   return `<div class="barrow"><div class="barhead"><span>${esc(b.category)}</span><span>${fmt(v)} / ${fmt(b.limit)}</span></div>
-  <div class="bar"><i style="width:${p}%;background:${v > b.limit ? 'var(--red)' : 'var(--blue)'}"></i></div></div>`;
+  <div class="bar-track"><i style="width:${p}%;background:${v > b.limit ? 'var(--red)' : 'var(--blue)'}"></i></div></div>`;
 }
 
 function render() {
@@ -241,3 +241,51 @@ $('month').onchange = render;
 let ms = new Set([month(), ...db.moves.map(m => m.date.slice(0, 7))]);
 $('month').innerHTML = [...ms].sort().reverse().map(m => `<option value="${m}">${m}</option>`).join('');
 render();
+
+const origRender = render;
+render = function() {
+  origRender();
+  const palette = ['#38bdf8', '#22c55e', '#f59e0b', '#f43f5e', '#a855f7', '#14b8a6'];
+  let ms = mvs().filter(m => m.type === 'gasto');
+  let c = {}, total = 0;
+  ms.forEach(m => { c[m.category] = (c[m.category] || 0) + +m.amount; total += +m.amount; });
+  let entries = Object.entries(c).sort((a, b) => b[1] - a[1]);
+
+  if (total > 0) {
+    let acc = 0, stops = [];
+    entries.forEach(([k, v], i) => {
+      let pct = (v / total) * 100;
+      let col = palette[i % palette.length];
+      stops.push(`${col} ${acc}% ${acc + pct}%`);
+      acc += pct;
+    });
+    $('donut').style.background = `conic-gradient(${stops.join(', ')})`;
+    $('bars').innerHTML = entries.map(([k, v], i) => {
+      let col = palette[i % palette.length];
+      let pct = Math.round((v / total) * 100);
+      return `<div class="barrow"><div class="barhead"><span><b style="color:${col}">●</b> ${esc(k)} (${pct}%)</span><span>${fmt(v)}</span></div>
+      <div class="bar-track"><i style="width:${pct}%;background:${col}"></i></div></div>`;
+    }).join('');
+  } else {
+    $('donut').style.background = '#243249';
+  }
+};
+
+renderMoves = function() {
+  let q = $('search').value.toLowerCase(), t = $('typeFilter').value;
+  let list = mvs().filter(m => (!t || m.type === t) && (!q || (m.desc + m.category).toLowerCase().includes(q)));
+  $('rows').innerHTML = list.sort((a, b) => b.date.localeCompare(a.date)).map(m =>
+    `<tr>
+      <td data-label="Fecha">${m.date}</td>
+      <td data-label="Descripción"><b>${esc(m.desc)}</b></td>
+      <td data-label="Categoría">${esc(m.category)}</td>
+      <td data-label="Cuenta">${esc(accname(m.account))}</td>
+      <td data-label="Tipo">${m.type === 'ingreso' ? '⬆️ Ingreso' : '⬇️ Gasto'}</td>
+      <td data-label="Importe" class="${m.type === 'ingreso' ? 'green' : 'red'}"><b>${fmt(m.amount)}</b></td>
+      <td data-label="Acciones"><button class="secondary" onclick="editMove(${m.id})">✏️</button> <button class="danger" onclick="deleteMove(${m.id})">🗑️</button></td>
+    </tr>`
+  ).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No hay movimientos en este mes.</td></tr>';
+};
+
+render();
+cd ~/app-contable && git add . && git commit -m "Mejora visual y adaptable de Beta" && git push

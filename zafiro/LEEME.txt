@@ -1,0 +1,25 @@
+ZAFIRO — Finanzas personales (prototipo funcional avanzado)
+
+INICIO
+- Abrí index.html en un navegador moderno.
+- No requiere instalación ni conexión para las funciones locales.
+
+INCLUYE
+- Panel financiero y resumen mensual.
+- Movimientos de ingreso, gasto y transferencias entre cuentas.
+- Cuentas y billeteras en varias monedas.
+- Presupuestos, objetivos de ahorro, deudas e inversiones.
+- Informes y exportación CSV.
+- Recordatorios y calculadoras de préstamos/intereses.
+- Respaldo y restauración JSON.
+- Bloqueo local con PIN o contraseña.
+
+IMPORTANTE
+- Esta versión guarda datos en el almacenamiento local del navegador (localStorage).
+- No incluye todavía sincronización real en la nube entre dispositivos, autenticación de servidor,
+  cifrado de base de datos ni cotizaciones/conversión automática de divisas.
+- La clave de acceso es una protección local básica de interfaz; no debe considerarse seguridad
+  de nivel bancario. No guardes información bancaria sensible.
+- Los datos de demostración pueden borrarse desde Configuración.
+- Los saldos y movimientos deben mantenerse en la misma moneda por cuenta. Las vistas agregadas
+  no convierten automáticamente monedas diferentes.
