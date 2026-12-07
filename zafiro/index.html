@@ -98,6 +98,42 @@ body{background:radial-gradient(ellipse at 85% 0%,#452b43 0,transparent 36%),rad
   #zafiro-search-box { width:100%; max-width:340px; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:0.85rem; }
 </style>
 
+
+<style id="zafiro-layout-fix">
+  /* Evita que las secciones se superpongan sobre la barra lateral en PC */
+  @media (min-width: 769px) {
+    .sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 260px !important;
+      height: 100vh !important;
+      z-index: 50 !important;
+      overflow-y: auto !important;
+    }
+    #theme-switcher-bar,
+    #wz-hud-panel,
+    main,
+    .main,
+    .content,
+    .app-content {
+      margin-left: 260px !important;
+      width: calc(100% - 260px) !important;
+      max-width: calc(100% - 260px) !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* Evita textos encimados dentro de tarjetas y vistas */
+  section, .view, .tab-pane, .panel, .card {
+    position: relative !important;
+    clear: both !important;
+    overflow-wrap: break-word !important;
+  }
+  .view:not(.active), [hidden] {
+    display: none !important;
+  }
+</style>
+
 </head>
 <body>
 <div class="auth" id="auth"><div class="authbox"><div class="logo">Z</div><div class="eyebrow">ACCESO SEGURO</div><h2 style="margin:5px 0 8px">Bienvenido a ZAFIRO</h2><p class="muted" style="font-size:13px">Ingresá tu clave para continuar</p><input id="authpin" type="password" inputmode="numeric" placeholder="PIN o contraseña" style="text-align:center;letter-spacing:4px;margin:8px 0 13px"><button class="btn" style="width:100%" onclick="unlock()">Ingresar</button><p class="sub" id="authhint"></p></div></div>
