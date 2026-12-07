@@ -39,7 +39,66 @@ body{background:radial-gradient(ellipse at 85% 0%,#452b43 0,transparent 36%),rad
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:650px){.welcome{padding:15px}.categorytiles{grid-template-columns:repeat(3,minmax(0,1fr))}.categorytile{padding:9px 5px;min-height:98px}.categoryart{width:38px;height:38px}}
 
-</style></head>
+</style>
+<style id="zafiro-upgrade-css">
+  body[data-theme="claro"] {
+    --bg: #f3f5f8 !important; --bg-soft: #ffffff !important; --panel: #ffffff !important;
+    --panel-2: #f8fafc !important; --card: #ffffff !important; --text: #1e293b !important;
+    --muted: #64748b !important; --accent: #00a86b !important; --accent-2: #2563eb !important;
+    --border: #e2e8f0 !important; background: #f3f5f8 !important; color: #1e293b !important;
+  }
+  body[data-theme="claro"] .sidebar, body[data-theme="claro"] .topbar,
+  body[data-theme="claro"] .card, body[data-theme="claro"] .panel,
+  body[data-theme="claro"] .modal-content, body[data-theme="claro"] .stat-card {
+    background: #ffffff !important; color: #1e293b !important; border-color: #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  }
+  body[data-theme="claro"] input, body[data-theme="claro"] select, body[data-theme="claro"] textarea {
+    background: #f8fafc !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important;
+  }
+
+  body[data-theme="warzone"] {
+    --bg: #0b0e11 !important; --panel: rgba(18,24,30,0.92) !important;
+    --card: rgba(18,24,30,0.92) !important; --text: #f3f4f6 !important;
+    --muted: #9ca3af !important; --accent: #eab308 !important; --accent-2: #22c55e !important;
+    --border: rgba(234,179,8,0.35) !important; background-color: #0b0e11 !important;
+    background-size: cover !important; background-position: center !important;
+    background-attachment: fixed !important; color: #f3f4f6 !important;
+  }
+  body[data-theme="warzone"] .sidebar, body[data-theme="warzone"] .topbar,
+  body[data-theme="warzone"] .card, body[data-theme="warzone"] .panel,
+  body[data-theme="warzone"] .modal-content, body[data-theme="warzone"] .stat-card {
+    background: rgba(18,24,30,0.92) !important; border: 1px solid rgba(234,179,8,0.35) !important;
+    border-radius: 4px !important; color: #f3f4f6 !important;
+  }
+  body[data-theme="warzone"] input, body[data-theme="warzone"] select {
+    background: #161d24 !important; color: #f3f4f6 !important; border: 1px solid rgba(234,179,8,0.4) !important;
+  }
+
+  #theme-switcher-bar {
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:10px 14px; margin:8px 0 12px; border-radius:12px;
+    background:rgba(125,125,125,0.12); border:1px solid rgba(125,125,125,0.25);
+  }
+  .th-btn { padding:6px 12px; border-radius:8px; border:1px solid transparent; font-weight:700; font-size:0.8rem; cursor:pointer; }
+  .th-btn.rosa { background:#ec4899; color:#fff; }
+  .th-btn.claro { background:#00a86b; color:#fff; }
+  .th-btn.warzone { background:#1e293b; color:#eab308; border-color:#eab308; }
+
+  #wz-hud-panel {
+    display:none; grid-template-columns:85px 1fr; gap:12px; padding:12px; margin-bottom:12px;
+    background:rgba(18,24,30,0.95); border:1px solid #eab308; border-left:4px solid #eab308; align-items:center;
+  }
+  #wz-op-preview {
+    width:85px; height:105px; border:1px solid #eab308; background:#161d24;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    font-size:0.68rem; color:#9ca3af; text-align:center;
+  }
+  #wz-op-preview img { width:100%; height:100%; object-fit:cover; }
+  #zafiro-search-box { width:100%; max-width:340px; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:0.85rem; }
+</style>
+
+</head>
 <body>
 <div class="auth" id="auth"><div class="authbox"><div class="logo">Z</div><div class="eyebrow">ACCESO SEGURO</div><h2 style="margin:5px 0 8px">Bienvenido a ZAFIRO</h2><p class="muted" style="font-size:13px">Ingresá tu clave para continuar</p><input id="authpin" type="password" inputmode="numeric" placeholder="PIN o contraseña" style="text-align:center;letter-spacing:4px;margin:8px 0 13px"><button class="btn" style="width:100%" onclick="unlock()">Ingresar</button><p class="sub" id="authhint"></p></div></div>
 <div class="app">
@@ -60,6 +119,33 @@ body{background:radial-gradient(ellipse at 85% 0%,#452b43 0,transparent 36%),rad
  </nav>
  <div class="sidefoot">Tu dinero, organizado.<br><span class="pink">ZAFIRO · versión inicial avanzada</span></div>
 </aside>
+
+<div id="theme-switcher-bar">
+  <span style="font-size:0.8rem;font-weight:700;">🎨 Temática:</span>
+  <button type="button" class="th-btn rosa" onclick="setZafiroTheme('rosa')">💗 Zafiro Rosa</button>
+  <button type="button" class="th-btn claro" onclick="setZafiroTheme('claro')">🌿 Zafiro Claro</button>
+  <button type="button" class="th-btn warzone" onclick="setZafiroTheme('warzone')">🎮 Warzone HUD</button>
+</div>
+<div id="wz-hud-panel">
+  <div id="wz-op-preview"><span>SIN FOTO</span></div>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:#eab308;font-size:0.75rem;">OPERADOR ACTIVO</strong>
+      <button type="button" onclick="purgeWzMedia()" style="background:#7f1d1d;color:#fff;border:none;padding:3px 8px;font-size:0.7rem;">Purgar Fotos</button>
+    </div>
+    <select id="wz-op-select" onchange="changeWzOp()" style="padding:5px;font-size:0.8rem;">
+      <option value="GHOST">Simon "Ghost" Riley</option>
+      <option value="PRICE">Capitán John Price</option>
+      <option value="SOAP">John "Soap" MacTavish</option>
+      <option value="KONIG">König</option>
+    </select>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <label style="background:#1c252e;color:#fff;border:1px solid #eab308;padding:4px 8px;font-size:0.72rem;">+ Foto <input type="file" accept="image/*" hidden onchange="uploadWzOpImg(event)"></label>
+      <label style="background:#1c252e;color:#fff;border:1px solid #eab308;padding:4px 8px;font-size:0.72rem;">+ Fondo <input type="file" accept="image/*" hidden onchange="uploadWzBgImg(event)"></label>
+    </div>
+  </div>
+</div>
+
 <main class="main">
 <header class="topbar"><div><div class="eyebrow">TU CENTRO FINANCIERO</div><h1 id="pagetitle">Resumen general</h1></div><div class="topactions"><span class="pill" id="today"></span><button class="btn" onclick="openMovement()">＋ Nuevo movimiento</button></div></header>
 
@@ -206,4 +292,63 @@ function lockApp(){if(data.password){$('authhint').textContent='Ingresá tu clav
 function unlock(){if($('authpin').value===data.password){$('auth').classList.remove('show');$('authpin').value=''}else toast('Clave incorrecta.')}
 function resetData(){if(!confirm('Se borrarán los datos guardados en este navegador. ¿Continuar?'))return;data={...seed(),accounts:[],movements:[],budgets:[],goals:[],debts:[],investments:[],reminders:[]};persist();toast('Datos reiniciados.')}
 $('today').textContent=new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'short',year:'numeric'});renderAll();
-</script><div style="position:fixed;bottom:10px;left:10px;z-index:9999"><a href="../" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:7px 12px;border-radius:8px;text-decoration:none;font:bold 12px sans-serif">⬅️ App Principal</a></div></body></html>
+</script><div style="position:fixed;bottom:10px;left:10px;z-index:9999"><a href="../" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:7px 12px;border-radius:8px;text-decoration:none;font:bold 12px sans-serif">⬅️ App Principal</a></div>
+<script>
+(function(){
+  let wzOp = localStorage.getItem('zafiro_wz_op') || 'GHOST';
+  let wzImgs = JSON.parse(localStorage.getItem('zafiro_wz_imgs') || '{}');
+  let wzBg = localStorage.getItem('zafiro_wz_bg') || '';
+
+  window.setZafiroTheme = function(t) {
+    document.body.setAttribute('data-theme', t);
+    localStorage.setItem('zafiro_theme', t);
+    const p = document.getElementById('wz-hud-panel');
+    if (p) p.style.display = (t === 'warzone') ? 'grid' : 'none';
+    document.body.style.backgroundImage = (t === 'warzone' && wzBg) ? `url(${wzBg})` : '';
+    renderWzOp();
+  };
+
+  function compressWz(file, maxW, q, cb) {
+    const r = new FileReader();
+    r.onload = e => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); let w = img.width, h = img.height; if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; } c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); cb(c.toDataURL('image/jpeg', q)); }; img.src = e.target.result; };
+    r.readAsDataURL(file);
+  }
+
+  window.changeWzOp = function() { wzOp = document.getElementById('wz-op-select').value; localStorage.setItem('zafiro_wz_op', wzOp); renderWzOp(); };
+  function renderWzOp() {
+    const box = document.getElementById('wz-op-preview'), sel = document.getElementById('wz-op-select');
+    if (sel) sel.value = wzOp;
+    if (box) box.innerHTML = wzImgs[wzOp] ? `<img src="${wzImgs[wzOp]}">` : `<span>SIN FOTO<br>(${wzOp})</span>`;
+  }
+  window.uploadWzOpImg = function(e) { const f = e.target.files[0]; if (f) compressWz(f, 280, 0.8, d => { try { wzImgs[wzOp] = d; localStorage.setItem('zafiro_wz_imgs', JSON.stringify(wzImgs)); renderWzOp(); } catch { alert('Memoria llena. Usa Purgar Fotos.'); } }); };
+  window.uploadWzBgImg = function(e) { const f = e.target.files[0]; if (f) compressWz(f, 1200, 0.72, d => { try { wzBg = d; localStorage.setItem('zafiro_wz_bg', wzBg); setZafiroTheme('warzone'); } catch { alert('Fondo muy pesado. Usa Purgar Fotos.'); } }); };
+  window.purgeWzMedia = function() { if (!confirm('¿Borrar fotos y fondo de Warzone?')) return; localStorage.removeItem('zafiro_wz_imgs'); localStorage.removeItem('zafiro_wz_bg'); wzImgs = {}; wzBg = ''; setZafiroTheme('warzone'); };
+
+  function injectSearchBox() {
+    const tables = document.querySelectorAll('table');
+    tables.forEach((tbl, idx) => {
+      if (tbl.dataset.hasSearch) return;
+      tbl.dataset.hasSearch = '1';
+      const inp = document.createElement('input');
+      inp.type = 'search';
+      inp.id = 'zafiro-search-box-' + idx;
+      inp.placeholder = '🔍 Buscar movimiento, categoría o cuenta...';
+      inp.style.cssText = 'width:100%;max-width:340px;padding:8px 12px;border-radius:8px;margin-bottom:8px;';
+      inp.addEventListener('input', () => {
+        const q = inp.value.toLowerCase();
+        tbl.querySelectorAll('tbody tr').forEach(tr => {
+          tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+      tbl.parentNode.insertBefore(inp, tbl);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setZafiroTheme(localStorage.getItem('zafiro_theme') || 'rosa');
+    setTimeout(injectSearchBox, 500);
+  });
+})();
+</script>
+
+</body></html>
