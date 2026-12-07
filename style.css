@@ -1,8 +1,16 @@
-body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 15px; background: #f4f4f9; }
-header { text-align: center; color: #333; }
-section { background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 12px; background: #f4f4f9; color: #222; }
+header { text-align: center; margin-bottom: 10px; }
+header h1 { margin: 5px 0; font-size: 22px; }
+#resumen-saldo { font-size: 18px; font-weight: bold; color: #1b5e20; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tab-btn { flex: 1; padding: 10px; border: none; border-radius: 6px; background: #ddd; font-weight: bold; cursor: pointer; }
+.tab-btn.activo { background: #1976d2; color: white; }
+section { background: white; padding: 14px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+.oculto { display: none; }
 form { display: flex; flex-direction: column; gap: 10px; }
-input, select, button { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; }
-button { background: #28a745; color: white; border: none; font-weight: bold; }
-li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-.btn-borrar { background: #dc3545; padding: 4px 8px; font-size: 12px; }
+input, select, .btn-guardar { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; }
+.btn-guardar { background: #28a745; color: white; border: none; font-weight: bold; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+.btn-borrar { background: #dc3545; color: white; border: none; border-radius: 4px; padding: 5px 9px; font-weight: bold; }
+canvas { margin-bottom: 20px; max-height: 260px; }

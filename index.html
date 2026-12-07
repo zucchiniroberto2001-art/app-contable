@@ -3,30 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App Contable</title>
+  <title>Control Contable</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
 </head>
 <body>
-  <header><h1>Control Contable</h1></header>
+  <header>
+    <h1>Control Contable</h1>
+    <div id="resumen-saldo">Saldo: $0</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn activo" onclick="mostrarVista('vista-registro', this)">Registro</button>
+    <button class="tab-btn" onclick="mostrarVista('vista-calendario', this)">Calendario</button>
+    <button class="tab-btn" onclick="mostrarVista('vista-graficas', this)">Gráficas</button>
+  </nav>
+
   <main>
-    <section>
+    <section id="vista-registro" class="vista">
       <h2>Nuevo Movimiento</h2>
       <form id="form-movimiento">
         <select id="tipo">
           <option value="ingreso">Ingreso (+)</option>
           <option value="gasto">Gasto (-)</option>
         </select>
-        <input type="number" id="monto" placeholder="Monto ($)" required>
-        <input type="text" id="categoria" placeholder="Categoría (ej: Comida)" required>
+        <input type="number" id="monto" placeholder="Monto ($)" step="0.01" required>
+        <input type="text" id="categoria" placeholder="Categoría (ej: Ventas, Comida, Servicios)" required>
         <input type="date" id="fecha" required>
-        <button type="submit">Guardar</button>
+        <button type="submit" class="btn-guardar">Guardar</button>
       </form>
-    </section>
-    <section>
+
       <h2>Movimientos</h2>
       <ul id="lista-movimientos"></ul>
     </section>
+
+    <section id="vista-calendario" class="vista oculto">
+      <h2>Calendario</h2>
+      <div id="calendario-contenedor"></div>
+    </section>
+
+    <section id="vista-graficas" class="vista oculto">
+      <h2>Ingresos vs. Gastos (Barras)</h2>
+      <canvas id="grafica-barras"></canvas>
+      <h2>Distribución por Categoría (Torta)</h2>
+      <canvas id="grafica-torta"></canvas>
+    </section>
   </main>
+
   <script src="app.js"></script>
+  <script src="calendario.js"></script>
+  <script src="graficas.js"></script>
 </body>
 </html>
