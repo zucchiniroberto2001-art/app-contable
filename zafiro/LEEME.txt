@@ -1,25 +1,20 @@
-ZAFIRO — Finanzas personales (prototipo funcional avanzado)
+ZAFIRO — Prototipo funcional avanzado
 
-INICIO
-- Abrí index.html en un navegador moderno.
-- No requiere instalación ni conexión para las funciones locales.
+Abrí index.html en un navegador moderno. No requiere instalación.
+Incluye panel, movimientos, cuentas, presupuestos, ahorros, deudas, inversiones,
+informes, calendario, calculadoras, acceso local básico y respaldos JSON.
 
-INCLUYE
-- Panel financiero y resumen mensual.
-- Movimientos de ingreso, gasto y transferencias entre cuentas.
-- Cuentas y billeteras en varias monedas.
-- Presupuestos, objetivos de ahorro, deudas e inversiones.
-- Informes y exportación CSV.
-- Recordatorios y calculadoras de préstamos/intereses.
-- Respaldo y restauración JSON.
-- Bloqueo local con PIN o contraseña.
+NUEVO EN ESTA VERSIÓN
+- Interfaz más cálida y fácil de entender.
+- Accesos rápidos para compras y gastos habituales: fideos, pollo, luz, agua,
+  gas, limpieza, transporte, farmacia, celular/internet y alquiler.
+- Animaciones suaves en navegación, tarjetas y botones. Respeta la preferencia
+  del sistema para reducir movimiento.
 
 IMPORTANTE
-- Esta versión guarda datos en el almacenamiento local del navegador (localStorage).
-- No incluye todavía sincronización real en la nube entre dispositivos, autenticación de servidor,
-  cifrado de base de datos ni cotizaciones/conversión automática de divisas.
-- La clave de acceso es una protección local básica de interfaz; no debe considerarse seguridad
-  de nivel bancario. No guardes información bancaria sensible.
-- Los datos de demostración pueden borrarse desde Configuración.
-- Los saldos y movimientos deben mantenerse en la misma moneda por cuenta. Las vistas agregadas
-  no convierten automáticamente monedas diferentes.
+Los datos se guardan localmente en el navegador. Compartir el archivo con otra
+persona no sincroniza los datos entre dispositivos. Para eso hace falta una
+base de datos en la nube y autenticación. El PIN/contraseña actual es una
+protección local básica de interfaz, no seguridad bancaria. No guardes claves
+bancarias ni datos sensibles. La conversión automática entre monedas aún no
+está implementada.
