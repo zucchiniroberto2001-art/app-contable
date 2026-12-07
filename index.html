@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Contable</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Control Contable</h1></header>
+  <main>
+    <section>
+      <h2>Nuevo Movimiento</h2>
+      <form id="form-movimiento">
+        <select id="tipo">
+          <option value="ingreso">Ingreso (+)</option>
+          <option value="gasto">Gasto (-)</option>
+        </select>
+        <input type="number" id="monto" placeholder="Monto ($)" required>
+        <input type="text" id="categoria" placeholder="Categoría (ej: Comida)" required>
+        <input type="date" id="fecha" required>
+        <button type="submit">Guardar</button>
+      </form>
+    </section>
+    <section>
+      <h2>Movimientos</h2>
+      <ul id="lista-movimientos"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
