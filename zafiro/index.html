@@ -40,98 +40,45 @@ body{background:radial-gradient(ellipse at 85% 0%,#452b43 0,transparent 36%),rad
 @media(max-width:650px){.welcome{padding:15px}.categorytiles{grid-template-columns:repeat(3,minmax(0,1fr))}.categorytile{padding:9px 5px;min-height:98px}.categoryart{width:38px;height:38px}}
 
 </style>
-<style id="zafiro-upgrade-css">
-  body[data-theme="claro"] {
-    --bg: #f3f5f8 !important; --bg-soft: #ffffff !important; --panel: #ffffff !important;
-    --panel-2: #f8fafc !important; --card: #ffffff !important; --text: #1e293b !important;
-    --muted: #64748b !important; --accent: #00a86b !important; --accent-2: #2563eb !important;
-    --border: #e2e8f0 !important; background: #f3f5f8 !important; color: #1e293b !important;
+
+
+
+
+
+
+<style id="zafiro-v3-css">
+  :root, body[data-theme="claro"] {
+    --bg:#f3f5f8 !important; --bg-soft:#fff !important; --panel:#fff !important;
+    --panel-2:#f8fafc !important; --card:#fff !important; --text:#1e293b !important;
+    --muted:#64748b !important; --accent:#00a86b !important; --accent-2:#2563eb !important; --border:#e2e8f0 !important;
   }
-  body[data-theme="claro"] .sidebar, body[data-theme="claro"] .topbar,
-  body[data-theme="claro"] .card, body[data-theme="claro"] .panel,
-  body[data-theme="claro"] .modal-content, body[data-theme="claro"] .stat-card {
-    background: #ffffff !important; color: #1e293b !important; border-color: #e2e8f0 !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  body[data-theme="claro"], body[data-theme="claro"] .app-shell { background:#f3f5f8 !important; color:#1e293b !important; }
+  body[data-theme="claro"] .sidebar, body[data-theme="claro"] .topbar, body[data-theme="claro"] .card,
+  body[data-theme="claro"] .panel, body[data-theme="claro"] .modal-content, body[data-theme="claro"] .stat-card {
+    background:#fff !important; color:#1e293b !important; border-color:#e2e8f0 !important; box-shadow:0 2px 8px rgba(0,0,0,0.05) !important;
   }
   body[data-theme="claro"] input, body[data-theme="claro"] select, body[data-theme="claro"] textarea {
-    background: #f8fafc !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important;
+    background:#f8fafc !important; color:#1e293b !important; border:1px solid #cbd5e1 !important;
   }
-
-  body[data-theme="warzone"] {
-    --bg: #0b0e11 !important; --panel: rgba(18,24,30,0.92) !important;
-    --card: rgba(18,24,30,0.92) !important; --text: #f3f4f6 !important;
-    --muted: #9ca3af !important; --accent: #eab308 !important; --accent-2: #22c55e !important;
-    --border: rgba(234,179,8,0.35) !important; background-color: #0b0e11 !important;
-    background-size: cover !important; background-position: center !important;
-    background-attachment: fixed !important; color: #f3f4f6 !important;
+  body[data-theme="rosa"] {
+    --bg:#160d18 !important; --panel:#221326 !important; --card:#2a1730 !important;
+    --text:#fdf2f8 !important; --muted:#f9a8d4 !important; --accent:#ec4899 !important; --border:rgba(236,72,153,0.3) !important;
+    background:#160d18 !important; color:#fdf2f8 !important;
   }
-  body[data-theme="warzone"] .sidebar, body[data-theme="warzone"] .topbar,
-  body[data-theme="warzone"] .card, body[data-theme="warzone"] .panel,
-  body[data-theme="warzone"] .modal-content, body[data-theme="warzone"] .stat-card {
-    background: rgba(18,24,30,0.92) !important; border: 1px solid rgba(234,179,8,0.35) !important;
-    border-radius: 4px !important; color: #f3f4f6 !important;
+  body[data-theme="rosa"] .sidebar, body[data-theme="rosa"] .card, body[data-theme="rosa"] .panel {
+    background:#221326 !important; color:#fdf2f8 !important; border-color:rgba(236,72,153,0.3) !important;
   }
-  body[data-theme="warzone"] input, body[data-theme="warzone"] select {
-    background: #161d24 !important; color: #f3f4f6 !important; border: 1px solid rgba(234,179,8,0.4) !important;
+  body[data-theme="oscuro"] {
+    --bg:#0f172a !important; --panel:#1e293b !important; --card:#1e293b !important;
+    --text:#f8fafc !important; --muted:#94a3b8 !important; --accent:#10b981 !important; --border:#334155 !important;
+    background:#0f172a !important; color:#f8fafc !important;
   }
-
-  #theme-switcher-bar {
-    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-    padding:10px 14px; margin:8px 0 12px; border-radius:12px;
-    background:rgba(125,125,125,0.12); border:1px solid rgba(125,125,125,0.25);
+  body[data-theme="oscuro"] .sidebar, body[data-theme="oscuro"] .card, body[data-theme="oscuro"] .panel {
+    background:#1e293b !important; color:#f8fafc !important; border-color:#334155 !important;
   }
-  .th-btn { padding:6px 12px; border-radius:8px; border:1px solid transparent; font-weight:700; font-size:0.8rem; cursor:pointer; }
-  .th-btn.rosa { background:#ec4899; color:#fff; }
-  .th-btn.claro { background:#00a86b; color:#fff; }
-  .th-btn.warzone { background:#1e293b; color:#eab308; border-color:#eab308; }
-
-  #wz-hud-panel {
-    display:none; grid-template-columns:85px 1fr; gap:12px; padding:12px; margin-bottom:12px;
-    background:rgba(18,24,30,0.95); border:1px solid #eab308; border-left:4px solid #eab308; align-items:center;
-  }
-  #wz-op-preview {
-    width:85px; height:105px; border:1px solid #eab308; background:#161d24;
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
-    font-size:0.68rem; color:#9ca3af; text-align:center;
-  }
-  #wz-op-preview img { width:100%; height:100%; object-fit:cover; }
-  #zafiro-search-box { width:100%; max-width:340px; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:0.85rem; }
-</style>
-
-
-<style id="zafiro-layout-fix">
-  /* Evita que las secciones se superpongan sobre la barra lateral en PC */
-  @media (min-width: 769px) {
-    .sidebar {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 260px !important;
-      height: 100vh !important;
-      z-index: 50 !important;
-      overflow-y: auto !important;
-    }
-    #theme-switcher-bar,
-    #wz-hud-panel,
-    main,
-    .main,
-    .content,
-    .app-content {
-      margin-left: 260px !important;
-      width: calc(100% - 260px) !important;
-      max-width: calc(100% - 260px) !important;
-      box-sizing: border-box !important;
-    }
-  }
-  /* Evita textos encimados dentro de tarjetas y vistas */
-  section, .view, .tab-pane, .panel, .card {
-    position: relative !important;
-    clear: both !important;
-    overflow-wrap: break-word !important;
-  }
-  .view:not(.active), [hidden] {
-    display: none !important;
-  }
+  .zf-card { padding:16px; border-radius:14px; border:1px solid var(--border); background:var(--card); margin:12px 0; }
+  .zf-btn { padding:8px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer; font-size:0.84rem; }
+  .sug-item { border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:10px; background:var(--panel-2); }
 </style>
 
 </head>
@@ -156,30 +103,34 @@ body{background:radial-gradient(ellipse at 85% 0%,#452b43 0,transparent 36%),rad
  <div class="sidefoot">Tu dinero, organizado.<br><span class="pink">ZAFIRO · versión inicial avanzada</span></div>
 </aside>
 
-<div id="theme-switcher-bar">
-  <span style="font-size:0.8rem;font-weight:700;">🎨 Temática:</span>
-  <button type="button" class="th-btn rosa" onclick="setZafiroTheme('rosa')">💗 Zafiro Rosa</button>
-  <button type="button" class="th-btn claro" onclick="setZafiroTheme('claro')">🌿 Zafiro Claro</button>
-  <button type="button" class="th-btn warzone" onclick="setZafiroTheme('warzone')">🎮 Warzone HUD</button>
+
 </div>
-<div id="wz-hud-panel">
-  <div id="wz-op-preview"><span>SIN FOTO</span></div>
-  <div style="display:flex;flex-direction:column;gap:6px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="color:#eab308;font-size:0.75rem;">OPERADOR ACTIVO</strong>
-      <button type="button" onclick="purgeWzMedia()" style="background:#7f1d1d;color:#fff;border:none;padding:3px 8px;font-size:0.7rem;">Purgar Fotos</button>
-    </div>
-    <select id="wz-op-select" onchange="changeWzOp()" style="padding:5px;font-size:0.8rem;">
-      <option value="GHOST">Simon "Ghost" Riley</option>
-      <option value="PRICE">Capitán John Price</option>
-      <option value="SOAP">John "Soap" MacTavish</option>
-      <option value="KONIG">König</option>
-    </select>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <label style="background:#1c252e;color:#fff;border:1px solid #eab308;padding:4px 8px;font-size:0.72rem;">+ Foto <input type="file" accept="image/*" hidden onchange="uploadWzOpImg(event)"></label>
-      <label style="background:#1c252e;color:#fff;border:1px solid #eab308;padding:4px 8px;font-size:0.72rem;">+ Fondo <input type="file" accept="image/*" hidden onchange="uploadWzBgImg(event)"></label>
-    </div>
+
+
+<div id="zf-sug-drawer" class="zf-card" style="display:none;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <strong>💡 Sugerencias de Actualización</strong>
+    <button type="button" class="zf-btn" onclick="zfToggle('zf-sug-drawer')">✕</button>
   </div>
+  <form onsubmit="zfSaveSug(event)" style="display:grid;gap:8px;margin-bottom:14px;">
+    <input type="text" id="sug-user" placeholder="Tu nombre" required style="padding:8px;border-radius:8px;">
+    <input type="text" id="sug-tit" placeholder="Título de la sugerencia" required style="padding:8px;border-radius:8px;">
+    <input type="text" id="sug-sub" placeholder="Subtítulo / Sección" style="padding:8px;border-radius:8px;">
+    <select id="sug-fnt" style="padding:8px;border-radius:8px;">
+      <option value="sans-serif">Fuente: Moderna</option>
+      <option value="serif">Fuente: Editorial</option>
+      <option value="monospace">Fuente: Código</option>
+    </select>
+    <textarea id="sug-txt" rows="3" placeholder="Explicá la mejora..." required style="padding:8px;border-radius:8px;"></textarea>
+    <input type="url" id="sug-lnk" placeholder="Link opcional" style="padding:8px;border-radius:8px;">
+    <input type="url" id="sug-vid" placeholder="Link de video opcional" style="padding:8px;border-radius:8px;">
+    <label class="zf-btn" style="background:var(--panel-2);border:1px solid var(--border);text-align:center;">
+      🖼️ Adjuntar Imagen <input type="file" accept="image/*" hidden onchange="zfLoadImg(event)">
+    </label>
+    <span id="sug-img-ok" style="font-size:0.75rem;color:var(--accent);"></span>
+    <button type="submit" class="zf-btn" style="background:#00a86b;color:#fff;">Publicar Sugerencia</button>
+  </form>
+  <div id="sug-feed"></div>
 </div>
 
 <main class="main">
@@ -328,61 +279,126 @@ function lockApp(){if(data.password){$('authhint').textContent='Ingresá tu clav
 function unlock(){if($('authpin').value===data.password){$('auth').classList.remove('show');$('authpin').value=''}else toast('Clave incorrecta.')}
 function resetData(){if(!confirm('Se borrarán los datos guardados en este navegador. ¿Continuar?'))return;data={...seed(),accounts:[],movements:[],budgets:[],goals:[],debts:[],investments:[],reminders:[]};persist();toast('Datos reiniciados.')}
 $('today').textContent=new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'short',year:'numeric'});renderAll();
-</script><div style="position:fixed;bottom:10px;left:10px;z-index:9999"><a href="../" style="background:#0f172a;color:#38bdf8;border:1px solid #334155;padding:7px 12px;border-radius:8px;text-decoration:none;font:bold 12px sans-serif">⬅️ App Principal</a></div>
-<script>
+</script><div style="position:fixed;bottom:10px;left:10px;z-index:9999"></div>
+
+
+
+<script id="zafiro-v3-js">
 (function(){
-  let wzOp = localStorage.getItem('zafiro_wz_op') || 'GHOST';
-  let wzImgs = JSON.parse(localStorage.getItem('zafiro_wz_imgs') || '{}');
-  let wzBg = localStorage.getItem('zafiro_wz_bg') || '';
-
-  window.setZafiroTheme = function(t) {
+  let sugImg = '';
+  window.setZafiroTheme = function(t){
     document.body.setAttribute('data-theme', t);
-    localStorage.setItem('zafiro_theme', t);
-    const p = document.getElementById('wz-hud-panel');
-    if (p) p.style.display = (t === 'warzone') ? 'grid' : 'none';
-    document.body.style.backgroundImage = (t === 'warzone' && wzBg) ? `url(${wzBg})` : '';
-    renderWzOp();
+    localStorage.setItem('zafiro_theme_v3', t);
   };
-
-  function compressWz(file, maxW, q, cb) {
+  window.zfToggle = function(id){
+    const el = document.getElementById(id);
+    if(el) el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+  };
+  window.zfSetSpace = function(id, name){
+    localStorage.setItem('zafiro_space_id', id);
+    localStorage.setItem('zafiro_space_name', name);
+    const lbl = document.getElementById('zf-space-now');
+    if(lbl) lbl.textContent = name;
+    alert('Sesión cambiada a: ' + name);
+  };
+  window.zfLoadImg = function(e){
+    const f = e.target.files[0]; if(!f) return;
     const r = new FileReader();
-    r.onload = e => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); let w = img.width, h = img.height; if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; } c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); cb(c.toDataURL('image/jpeg', q)); }; img.src = e.target.result; };
-    r.readAsDataURL(file);
-  }
-
-  window.changeWzOp = function() { wzOp = document.getElementById('wz-op-select').value; localStorage.setItem('zafiro_wz_op', wzOp); renderWzOp(); };
-  function renderWzOp() {
-    const box = document.getElementById('wz-op-preview'), sel = document.getElementById('wz-op-select');
-    if (sel) sel.value = wzOp;
-    if (box) box.innerHTML = wzImgs[wzOp] ? `<img src="${wzImgs[wzOp]}">` : `<span>SIN FOTO<br>(${wzOp})</span>`;
-  }
-  window.uploadWzOpImg = function(e) { const f = e.target.files[0]; if (f) compressWz(f, 280, 0.8, d => { try { wzImgs[wzOp] = d; localStorage.setItem('zafiro_wz_imgs', JSON.stringify(wzImgs)); renderWzOp(); } catch { alert('Memoria llena. Usa Purgar Fotos.'); } }); };
-  window.uploadWzBgImg = function(e) { const f = e.target.files[0]; if (f) compressWz(f, 1200, 0.72, d => { try { wzBg = d; localStorage.setItem('zafiro_wz_bg', wzBg); setZafiroTheme('warzone'); } catch { alert('Fondo muy pesado. Usa Purgar Fotos.'); } }); };
-  window.purgeWzMedia = function() { if (!confirm('¿Borrar fotos y fondo de Warzone?')) return; localStorage.removeItem('zafiro_wz_imgs'); localStorage.removeItem('zafiro_wz_bg'); wzImgs = {}; wzBg = ''; setZafiroTheme('warzone'); };
-
-  function injectSearchBox() {
-    const tables = document.querySelectorAll('table');
-    tables.forEach((tbl, idx) => {
-      if (tbl.dataset.hasSearch) return;
-      tbl.dataset.hasSearch = '1';
-      const inp = document.createElement('input');
-      inp.type = 'search';
-      inp.id = 'zafiro-search-box-' + idx;
-      inp.placeholder = '🔍 Buscar movimiento, categoría o cuenta...';
-      inp.style.cssText = 'width:100%;max-width:340px;padding:8px 12px;border-radius:8px;margin-bottom:8px;';
-      inp.addEventListener('input', () => {
-        const q = inp.value.toLowerCase();
-        tbl.querySelectorAll('tbody tr').forEach(tr => {
-          tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-      });
-      tbl.parentNode.insertBefore(inp, tbl);
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if(w > 600){ h = Math.round(h*600/w); w = 600; }
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        sugImg = c.toDataURL('image/jpeg', 0.75);
+        document.getElementById('sug-img-ok').textContent = '✓ Imagen cargada';
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  };
+  window.zfSaveSug = function(e){
+    e.preventDefault();
+    const arr = JSON.parse(localStorage.getItem('zafiro_sugs') || '[]');
+    const d = new Date();
+    arr.unshift({
+      id: Date.now(), user: document.getElementById('sug-user').value,
+      tit: document.getElementById('sug-tit').value, sub: document.getElementById('sug-sub').value,
+      fnt: document.getElementById('sug-fnt').value, txt: document.getElementById('sug-txt').value,
+      lnk: document.getElementById('sug-lnk').value, vid: document.getElementById('sug-vid').value,
+      img: sugImg, fecha: d.toLocaleDateString('es-AR') + ' ' + d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})
     });
+    localStorage.setItem('zafiro_sugs', JSON.stringify(arr));
+    sugImg = ''; document.getElementById('sug-img-ok').textContent = '';
+    e.target.reset(); renderSugs();
+  };
+  window.zfDelSug = function(id){
+    if(!confirm('¿Eliminar sugerencia implementada?')) return;
+    const arr = JSON.parse(localStorage.getItem('zafiro_sugs') || '[]').filter(x => x.id !== id);
+    localStorage.setItem('zafiro_sugs', JSON.stringify(arr));
+    renderSugs();
+  };
+  function renderSugs(){
+    const box = document.getElementById('sug-feed'); if(!box) return;
+    const arr = JSON.parse(localStorage.getItem('zafiro_sugs') || '[]');
+    box.innerHTML = arr.map(s => `
+      <div class="sug-item" style="font-family:${s.fnt};">
+        <div style="display:flex;justify-content:space-between;">
+          <div><strong>${s.tit}</strong><div style="font-size:0.8rem;color:var(--accent);">${s.sub}</div>
+          <small style="color:var(--muted);">${s.user} · ${s.fecha}</small></div>
+          <button type="button" onclick="zfDelSug(${s.id})" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:0.72rem;">Borrar</button>
+        </div>
+        <p style="margin:6px 0;font-size:0.86rem;">${s.txt}</p>
+        ${s.lnk ? `<a href="${s.lnk}" target="_blank" style="display:block;font-size:0.8rem;">🔗 Enlace</a>` : ''}
+        ${s.vid ? `<a href="${s.vid}" target="_blank" style="display:block;font-size:0.8rem;">🎬 Video</a>` : ''}
+        ${s.img ? `<img src="${s.img}" style="max-width:100%;border-radius:8px;margin-top:6px;">` : ''}
+      </div>`).join('') || '<p style="font-size:0.8rem;color:var(--muted);">Sin sugerencias aún.</p>';
   }
-
+  function setupUI(){
+    // Ocultar boton flotante App Principal si quedara alguno
+    document.querySelectorAll('a,button').forEach(el => {
+      if((el.textContent||'').includes('App Principal')) el.style.display = 'none';
+    });
+    // Agregar boton Sugerencias en barra de navegacion
+    const nav = document.querySelector('.nav, .sidebar nav, nav');
+    if(nav && !document.getElementById('nav-sug-btn')){
+      const b = document.createElement('button');
+      b.id = 'nav-sug-btn'; b.type = 'button';
+      b.className = nav.querySelector('button') ? nav.querySelector('button').className : 'zf-btn';
+      b.textContent = '💡 Sugerencias';
+      b.onclick = () => zfToggle('zf-sug-drawer');
+      nav.appendChild(b);
+    }
+    // Bloquear edicion de asientos ya creados
+    document.querySelectorAll('table tbody tr button').forEach(btn => {
+      if((btn.textContent||'').toLowerCase().includes('edit')) btn.outerHTML = '<span style="font-size:0.75rem;opacity:0.7;">🔒 Fijado</span>';
+    });
+    // Agregar Temas y Sesiones en Configuracion
+    const cfg = Array.from(document.querySelectorAll('h2,h3')).find(h => h.textContent.includes('Configuración'));
+    if(cfg && !document.getElementById('zf-cfg-box')){
+      const d = document.createElement('div'); d.id = 'zf-cfg-box'; d.className = 'zf-card';
+      d.innerHTML = `
+        <h3>🎨 Temas y Sesiones Compartidas</h3>
+        <p style="font-size:0.82rem;margin:6px 0;">Sesión activa: <strong id="zf-space-now">${localStorage.getItem('zafiro_space_name')||'👤 Personal'}</strong></p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button type="button" class="zf-btn" style="background:#00a86b;color:#fff;" onclick="setZafiroTheme('claro')">🌿 Claro</button>
+          <button type="button" class="zf-btn" style="background:#ec4899;color:#fff;" onclick="setZafiroTheme('rosa')">💗 Zafiro Rosa</button>
+          <button type="button" class="zf-btn" style="background:#334155;color:#fff;" onclick="setZafiroTheme('oscuro')">🌑 Oscuro</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="zf-btn" style="background:#2563eb;color:#fff;" onclick="zfSetSpace('personal','👤 Personal')">👤 Personal</button>
+          <button type="button" class="zf-btn" style="background:#0284c7;color:#fff;" onclick="zfSetSpace('empresa','🏢 Empresa')">🏢 Empresa</button>
+          <button type="button" class="zf-btn" style="background:#db2777;color:#fff;" onclick="zfSetSpace('compartida','💑 Compartida')">💑 Compartida</button>
+        </div>`;
+      cfg.parentNode.insertBefore(d, cfg.nextSibling);
+    }
+  }
   window.addEventListener('DOMContentLoaded', () => {
-    setZafiroTheme(localStorage.getItem('zafiro_theme') || 'rosa');
-    setTimeout(injectSearchBox, 500);
+    setZafiroTheme(localStorage.getItem('zafiro_theme_v3') || 'claro');
+    renderSugs();
+    setInterval(setupUI, 800);
   });
 })();
 </script>
