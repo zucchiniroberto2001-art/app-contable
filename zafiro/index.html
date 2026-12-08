@@ -81,6 +81,76 @@ body{background:radial-gradient(ellipse at 85% 0%,#452b43 0,transparent 36%),rad
   .sug-item { border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:10px; background:var(--panel-2); }
 </style>
 
+
+<style id="zafiro-drawer-css">
+  /* 1. ELIMINAR ESPACIO VACIO SUPERIOR */
+  body, .app-shell, main, .main, .content, .app-content {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  .topbar, header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 60 !important;
+    margin-bottom: 0 !important;
+    padding: 10px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  section, .view, .tab-pane {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+
+  /* 2. MENU LATERAL IZQUIERDO DESPLEGABLE */
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: -285px !important;
+    width: 275px !important;
+    height: 100vh !important;
+    z-index: 100 !important;
+    transition: left 0.25s ease !important;
+    overflow-y: auto !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.3) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 16px !important;
+  }
+  .sidebar.zf-open {
+    left: 0 !important;
+  }
+  #zf-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 90;
+  }
+  #zf-backdrop.zf-open {
+    display: block;
+  }
+  main, .main, .content, .app-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #zf-gear-toggle {
+    background: var(--accent, #00a86b);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+</style>
+
 </head>
 <body>
 <div class="auth" id="auth"><div class="authbox"><div class="logo">Z</div><div class="eyebrow">ACCESO SEGURO</div><h2 style="margin:5px 0 8px">Bienvenido a ZAFIRO</h2><p class="muted" style="font-size:13px">Ingresá tu clave para continuar</p><input id="authpin" type="password" inputmode="numeric" placeholder="PIN o contraseña" style="text-align:center;letter-spacing:4px;margin:8px 0 13px"><button class="btn" style="width:100%" onclick="unlock()">Ingresar</button><p class="sub" id="authhint"></p></div></div>
@@ -399,6 +469,52 @@ $('today').textContent=new Date().toLocaleDateString('es-AR',{day:'2-digit',mont
     setZafiroTheme(localStorage.getItem('zafiro_theme_v3') || 'claro');
     renderSugs();
     setInterval(setupUI, 800);
+  });
+})();
+</script>
+
+
+<script id="zafiro-drawer-js">
+(function(){
+  window.zfToggleDrawer = function() {
+    const sb = document.querySelector('.sidebar');
+    const bd = document.getElementById('zf-backdrop');
+    if (sb) sb.classList.toggle('zf-open');
+    if (bd) bd.classList.toggle('zf-open');
+  };
+
+  function initDrawerUI() {
+    if (!document.getElementById('zf-backdrop')) {
+      const bd = document.createElement('div');
+      bd.id = 'zf-backdrop';
+      bd.onclick = zfToggleDrawer;
+      document.body.appendChild(bd);
+    }
+
+    const topArea = document.querySelector('.topbar, header, .main, main') || document.body;
+    if (!document.getElementById('zf-gear-toggle')) {
+      const btn = document.createElement('button');
+      btn.id = 'zf-gear-toggle';
+      btn.type = 'button';
+      btn.innerHTML = '⚙️ Menú y Ajustes';
+      btn.onclick = zfToggleDrawer;
+      topArea.insertBefore(btn, topArea.firstChild);
+    }
+
+    document.querySelectorAll('.sidebar button, .sidebar a').forEach(item => {
+      if (!item.dataset.drawerBound) {
+        item.dataset.drawerBound = '1';
+        item.addEventListener('click', () => {
+          const sb = document.querySelector('.sidebar');
+          if (sb && sb.classList.contains('zf-open')) zfToggleDrawer();
+        });
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(initDrawerUI, 250);
+    setInterval(initDrawerUI, 1000);
   });
 })();
 </script>
