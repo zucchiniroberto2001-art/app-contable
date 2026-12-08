@@ -519,4 +519,168 @@ $('today').textContent=new Date().toLocaleDateString('es-AR',{day:'2-digit',mont
 })();
 </script>
 
+
+<div id="zf-auth-modal" class="zf-card" style="display:none;position:fixed;inset:12px;max-width:440px;margin:auto;height:fit-content;max-height:90vh;overflow-y:auto;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,0.4);">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <strong style="font-size:1.05rem;">🔐 Inicio de Sesión y Cuentas</strong>
+    <button type="button" class="zf-btn" onclick="zfToggle('zf-auth-modal')">✕</button>
+  </div>
+
+  <!-- PERFIL DE USUARIO -->
+  <div id="zf-user-profile-box" style="padding:10px;border-radius:10px;background:var(--panel-2);margin-bottom:12px;">
+    <div id="zf-logged-info" style="font-size:0.85rem;margin-bottom:8px;">Estado: <strong>Invitado (Local)</strong></div>
+    <form id="zf-login-form" onsubmit="zfDoLogin(event)" style="display:grid;gap:8px;">
+      <input type="text" id="zf-auth-name" placeholder="Tu nombre (ej. Roberto)" required style="padding:8px;border-radius:8px;">
+      <input type="email" id="zf-auth-email" placeholder="Tu correo electrónico" required style="padding:8px;border-radius:8px;">
+      <button type="submit" class="zf-btn" style="background:#00a86b;color:#fff;">Iniciar Sesión / Guardar Perfil</button>
+    </form>
+    <button type="button" id="zf-logout-btn" onclick="zfDoLogout()" class="zf-btn" style="display:none;background:#ef4444;color:#fff;width:100%;margin-top:6px;">Cerrar Sesión</button>
+  </div>
+
+  <!-- CAMBIO DE CUENTA / ESPACIO -->
+  <div style="border-top:1px solid var(--border);padding-top:12px;">
+    <strong style="font-size:0.9rem;display:block;margin-bottom:6px;">🔄 Cambiar de Cuenta / Espacio Contable</strong>
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Cada cuenta guarda sus propios movimientos, presupuestos y saldos por separado.</p>
+    
+    <div id="zf-accounts-switcher-list" style="display:grid;gap:6px;margin-bottom:12px;"></div>
+
+    <div style="display:flex;gap:6px;">
+      <input type="text" id="zf-new-space-name" placeholder="Nueva cuenta o código (ej. Negocio)" style="padding:8px;border-radius:8px;flex:1;">
+      <button type="button" class="zf-btn" style="background:#2563eb;color:#fff;" onclick="zfCreateOrJoinSpace()">Crear / Unirse</button>
+    </div>
+  </div>
+</div>
+
+
+<script id="zafiro-auth-js">
+(function(){
+  const DEFAULT_SPACES = [
+    { id: 'personal', name: '👤 Cuenta Personal' },
+    { id: 'empresa', name: '🏢 Empresa / Emprendimiento' },
+    { id: 'compartida', name: '💑 Compartida (Familia / Pareja)' }
+  ];
+
+  function getUser() { return JSON.parse(localStorage.getItem('zafiro_user_profile') || 'null'); }
+  function getSpaces() { return JSON.parse(localStorage.getItem('zafiro_spaces_list') || JSON.stringify(DEFAULT_SPACES)); }
+  function getActiveSpace() { return localStorage.getItem('zafiro_active_space') || 'personal'; }
+
+  window.zfDoLogin = function(e) {
+    e.preventDefault();
+    const user = {
+      name: document.getElementById('zf-auth-name').value.trim(),
+      email: document.getElementById('zf-auth-email').value.trim()
+    };
+    localStorage.setItem('zafiro_user_profile', JSON.stringify(user));
+    const sugInput = document.getElementById('sug-user');
+    if (sugInput) sugInput.value = user.name;
+    renderAuthUI();
+  };
+
+  window.zfDoLogout = function() {
+    if (!confirm('¿Cerrar sesión? Tus datos contables seguirán guardados en cada espacio.')) return;
+    localStorage.removeItem('zafiro_user_profile');
+    renderAuthUI();
+  };
+
+  window.zfSwitchAccountSpace = function(spaceId, spaceName) {
+    const prevSpace = getActiveSpace();
+    if (prevSpace === spaceId) { zfToggle('zf-auth-modal'); return; }
+
+    // Respaldar datos actuales en el espacio anterior antes de cambiar
+    const currentData = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && !k.startsWith('zafiro_space_data_') && !k.startsWith('zafiro_user_') && !k.startsWith('zafiro_spaces_') && k !== 'zafiro_active_space' && k !== 'zafiro_theme_v3' && k !== 'zafiro_sugs') {
+        currentData[k] = localStorage.getItem(k);
+      }
+    }
+    localStorage.setItem('zafiro_space_data_' + prevSpace, JSON.stringify(currentData));
+
+    // Limpiar claves activas y cargar las del nuevo espacio
+    Object.keys(currentData).forEach(k => localStorage.removeItem(k));
+    const nextData = JSON.parse(localStorage.getItem('zafiro_space_data_' + spaceId) || '{}');
+    Object.entries(nextData).forEach(([k, v]) => localStorage.setItem(k, v));
+
+    localStorage.setItem('zafiro_active_space', spaceId);
+    alert('Cambiaste a: ' + spaceName + '. Recargando datos de esta cuenta...');
+    location.reload();
+  };
+
+  window.zfCreateOrJoinSpace = function() {
+    const raw = document.getElementById('zf-new-space-name').value.trim();
+    if (!raw) return;
+    const id = 'custom_' + raw.toLowerCase().replace(/[^a-z0-9]/g, '_');
+    const spaces = getSpaces();
+    if (!spaces.find(s => s.id === id)) {
+      spaces.push({ id, name: '🤝 ' + raw });
+      localStorage.setItem('zafiro_spaces_list', JSON.stringify(spaces));
+    }
+    zfSwitchAccountSpace(id, '🤝 ' + raw);
+  };
+
+  function renderAuthUI() {
+    const user = getUser();
+    const info = document.getElementById('zf-logged-info');
+    const form = document.getElementById('zf-login-form');
+    const outBtn = document.getElementById('zf-logout-btn');
+    if (info && form && outBtn) {
+      if (user) {
+        info.innerHTML = `Conectado como: <strong>${user.name}</strong> <span style="color:var(--muted);">(${user.email})</span>`;
+        form.style.display = 'none';
+        outBtn.style.display = 'block';
+      } else {
+        info.innerHTML = 'Estado: <strong>Invitado (Sin sesión iniciada)</strong>';
+        form.style.display = 'grid';
+        outBtn.style.display = 'none';
+      }
+    }
+
+    const listEl = document.getElementById('zf-accounts-switcher-list');
+    const activeId = getActiveSpace();
+    const spaces = getSpaces();
+    if (listEl) {
+      listEl.innerHTML = spaces.map(s => {
+        const isAct = s.id === activeId;
+        return `<button type="button" onclick="zfSwitchAccountSpace('${s.id}', '${s.name}')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid ${isAct ? '#00a86b' : 'var(--border)'};background:${isAct ? 'rgba(0,168,107,0.12)' : 'var(--panel-2)'};color:var(--text);font-weight:700;cursor:pointer;">
+          <span>${s.name}</span>
+          <span style="font-size:0.75rem;color:${isAct ? '#00a86b' : 'var(--muted)'};">${isAct ? '● Activa' : 'Entrar →'}</span>
+        </button>`;
+      }).join('');
+    }
+
+    // Agregar boton de Cuenta / Sesion en el menu lateral y en Ajustes
+    const sb = document.querySelector('.sidebar');
+    if (sb && !document.getElementById('sb-auth-card')) {
+      const card = document.createElement('div');
+      card.id = 'sb-auth-card';
+      card.style.cssText = 'padding:10px;margin-bottom:10px;border-radius:10px;background:var(--panel-2);border:1px solid var(--border);';
+      const activeObj = spaces.find(s => s.id === activeId) || spaces[0];
+      card.innerHTML = `
+        <div style="font-size:0.75rem;color:var(--muted);">${user ? '👤 ' + user.name : '👤 Invitado'}</div>
+        <div style="font-weight:800;font-size:0.85rem;margin:2px 0 8px;color:var(--accent);">${activeObj.name}</div>
+        <button type="button" class="zf-btn" style="background:#2563eb;color:#fff;width:100%;font-size:0.78rem;" onclick="zfToggle('zf-auth-modal')">🔐 Sesión / Cambiar Cuenta</button>
+      `;
+      sb.insertBefore(card, sb.firstChild);
+    }
+
+    const cfgBox = document.getElementById('zf-cfg-box');
+    if (cfgBox && !document.getElementById('cfg-auth-btn')) {
+      const btn = document.createElement('button');
+      btn.id = 'cfg-auth-btn';
+      btn.type = 'button';
+      btn.className = 'zf-btn';
+      btn.style.cssText = 'background:#00a86b;color:#fff;margin-top:8px;width:100%;';
+      btn.textContent = '🔐 Iniciar Sesión / Cambiar de Cuenta';
+      btn.onclick = () => zfToggle('zf-auth-modal');
+      cfgBox.appendChild(btn);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(renderAuthUI, 300);
+    setInterval(renderAuthUI, 1200);
+  });
+})();
+</script>
+
 </body></html>
