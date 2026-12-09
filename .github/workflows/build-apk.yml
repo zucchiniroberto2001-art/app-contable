@@ -1,7 +1,5 @@
-name: Generar APK Zafiro
+name: Generar APK Zafiro Live
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -16,11 +14,22 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Configurar Capacitor
+      - name: Configurar Capacitor Live URL
         run: |
           echo '{"name":"zafiro-finanzas","version":"1.0.0"}' > package.json
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Zafiro Finanzas" "com.zafiro.finanzas" --web-dir=zafiro
+          cat << 'CAP' > capacitor.config.json
+          {
+            "appId": "com.zafiro.finanzas",
+            "appName": "Zafiro Finanzas",
+            "webDir": "zafiro",
+            "server": {
+              "url": "https://github.io",
+              "cleartext": true
+            }
+          }
+          CAP
           npx cap add android
           npx cap sync android
       - name: Compilar APK
@@ -32,5 +41,5 @@ jobs:
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
-          name: Zafiro-Finanzas-APK
+          name: Zafiro-Finanzas-Live-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
