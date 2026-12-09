@@ -26,7 +26,7 @@ jobs:
               appName: "Zafiro Finanzas",
               webDir: "zafiro",
               server: {
-                url: "https://github.io",
+                url: "https://zucchiniroberto2001-art./app-contable/zafiro/",
                 allowNavigation: ["*.github.io"],
                 cleartext: true
               }
