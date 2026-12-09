@@ -19,17 +19,20 @@ jobs:
           echo '{"name":"zafiro-finanzas","version":"1.0.0"}' > package.json
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Zafiro Finanzas" "com.zafiro.finanzas" --web-dir=zafiro
-          cat << 'CAP' > capacitor.config.json
-          {
-            "appId": "com.zafiro.finanzas",
-            "appName": "Zafiro Finanzas",
-            "webDir": "zafiro",
-            "server": {
-              "url": "https://github.io",
-              "cleartext": true
-            }
-          }
-          CAP
+          node -e '
+            const fs = require("fs");
+            const cfg = {
+              appId: "com.zafiro.finanzas",
+              appName: "Zafiro Finanzas",
+              webDir: "zafiro",
+              server: {
+                url: "https://github.io",
+                allowNavigation: ["*.github.io"],
+                cleartext: true
+              }
+            };
+            fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
+          '
           npx cap add android
           npx cap sync android
       - name: Compilar APK
