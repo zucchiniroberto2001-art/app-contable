@@ -16,19 +16,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Preparar Capacitor Android
+      - name: Configurar Capacitor
         run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          echo '{"name":"zafiro-finanzas","version":"1.0.0"}' > package.json
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Zafiro Finanzas" "com.zafiro.finanzas" --web-dir=zafiro
           npx cap add android
           npx cap sync android
       - name: Compilar APK
         run: |
+          yes | sdkmanager --licenses || true
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-      - name: Subir APK listo
+      - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
           name: Zafiro-Finanzas-APK
