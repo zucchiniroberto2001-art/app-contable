@@ -1,0 +1,35 @@
+name: Generar APK Zafiro
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Preparar Capacitor Android
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Zafiro Finanzas" "com.zafiro.finanzas" --web-dir=zafiro
+          npx cap add android
+          npx cap sync android
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Subir APK listo
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zafiro-Finanzas-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
